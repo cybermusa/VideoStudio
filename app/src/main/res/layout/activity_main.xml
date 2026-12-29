@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="64dp" android:gravity="center_vertical" android:paddingStart="20dp" android:paddingEnd="8dp">
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:text="@string/app_name" android:textColor="@color/white" android:textSize="21sp" android:textStyle="bold" />
+        <ImageButton android:id="@+id/history" android:layout_width="48dp" android:layout_height="48dp" android:src="@drawable/ic_history"
+            android:background="?android:attr/selectableItemBackgroundBorderless" android:contentDescription="হিস্টোরি" />
+        <ImageButton android:id="@+id/settings" android:layout_width="48dp" android:layout_height="48dp" android:src="@drawable/ic_settings"
+            android:background="?android:attr/selectableItemBackgroundBorderless" android:contentDescription="সেটিংস" />
+    </LinearLayout>
+    <com.livesubtitle.app.UpdateCard android:id="@+id/update" style="@style/Card" android:layout_marginTop="4dp"
+        android:layout_marginStart="16dp" android:layout_marginEnd="16dp" android:visibility="gone" />
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:fillViewport="true">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center"
+            android:orientation="vertical" android:padding="24dp">
+            <ImageButton android:id="@+id/start" android:layout_width="150dp" android:layout_height="150dp" android:padding="44dp"
+                android:scaleType="fitCenter" android:src="@drawable/ic_power" android:stateListAnimator="@null" />
+            <TextView android:id="@+id/state" style="@style/Body" android:layout_marginTop="22dp" android:textSize="22sp" android:textStyle="bold" />
+            <TextView android:id="@+id/hint" style="@style/Hint" android:layout_marginTop="4dp" android:gravity="center" android:textSize="15sp" />
+        </LinearLayout>
+    </ScrollView>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical"
+        android:paddingStart="16dp" android:paddingEnd="16dp" android:paddingBottom="24dp">
+        <LinearLayout android:id="@+id/sourceRow" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:background="@drawable/card_tap" android:gravity="center" android:minHeight="84dp" android:orientation="vertical" android:padding="12dp">
+            <TextView style="@style/Hint" android:text="মুভির ভাষা" />
+            <TextView android:id="@+id/source" style="@style/Body" android:layout_marginTop="2dp" android:gravity="center" android:textSize="17sp" android:textStyle="bold" />
+        </LinearLayout>
+        <ImageView android:layout_width="24dp" android:layout_height="24dp" android:layout_marginStart="8dp" android:layout_marginEnd="8dp"
+            android:src="@drawable/ic_back" android:rotation="180" android:tint="@color/lime" android:importantForAccessibility="no" />
+        <LinearLayout android:id="@+id/targetRow" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:background="@drawable/card_tap" android:gravity="center" android:minHeight="84dp" android:orientation="vertical" android:padding="12dp">
+            <TextView style="@style/Hint" android:text="সাবটাইটেল" />
+            <TextView android:id="@+id/target" style="@style/Body" android:layout_marginTop="2dp" android:gravity="center" android:textSize="17sp" android:textStyle="bold" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

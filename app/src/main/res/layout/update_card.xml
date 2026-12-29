@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge xmlns:android="http://schemas.android.com/apk/res/android">
+    <TextView android:id="@+id/updateTitle" style="@style/Body" android:textStyle="bold" />
+    <TextView android:id="@+id/updateText" style="@style/Hint" android:layout_marginTop="2dp" />
+    <ProgressBar android:id="@+id/updateProgress" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:layout_marginTop="8dp" android:max="100" android:progressTint="@color/lime" />
+    <Button android:id="@+id/updateButton" style="@style/OutlineButton" android:layout_marginTop="12dp" android:textStyle="bold" />
+</merge>

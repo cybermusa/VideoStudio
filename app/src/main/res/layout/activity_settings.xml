@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:focusableInTouchMode="true">
+    <include layout="@layout/title_bar" />
+    <ScrollView android:layout_width="match_parent" android:layout_height="match_parent">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"
+            android:paddingStart="16dp" android:paddingEnd="16dp" android:paddingBottom="24dp">
+            <LinearLayout android:id="@+id/style" style="@style/Card" android:orientation="horizontal" android:gravity="center_vertical" android:background="@drawable/card_tap">
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                    <TextView style="@style/Body" android:text="সাবটাইটেল স্টাইল" />
+                    <TextView  style="@style/Hint" android:text="সাইজ, শ্যাডো, মূল ভাষা" />
+                </LinearLayout>
+                <ImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/ic_next" android:importantForAccessibility="no" />
+            </LinearLayout>
+            <LinearLayout android:id="@+id/keyRow" style="@style/Card" android:orientation="horizontal" android:gravity="center_vertical" android:background="@drawable/card_tap">
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                    <TextView style="@style/Body" android:text="Gemini API key" />
+                    <TextView android:id="@+id/keyHint" style="@style/Hint" android:text="" />
+                </LinearLayout>
+                <ImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/ic_next" android:importantForAccessibility="no" />
+            </LinearLayout>
+            <LinearLayout android:id="@+id/fastRow" style="@style/Card" android:orientation="horizontal" android:gravity="center_vertical" android:background="@drawable/card_tap">
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                    <TextView style="@style/Body" android:text="দ্রুত মোড" />
+                    <TextView  style="@style/Hint" android:text="আগে আসে, কিন্তু কম নির্ভুল" />
+                </LinearLayout>
+                <Switch android:id="@+id/fast" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:contentDescription="দ্রুত মোড" />
+            </LinearLayout>
+            <LinearLayout android:id="@+id/test" style="@style/Card" android:orientation="horizontal" android:gravity="center_vertical" android:background="@drawable/card_tap">
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                    <TextView style="@style/Body" android:text="সাউন্ড টেস্ট" />
+                    <TextView  style="@style/Hint" android:text="কোন অ্যাপে চলবে দেখুন, key লাগে না" />
+                </LinearLayout>
+                <ImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/ic_next" android:importantForAccessibility="no" />
+            </LinearLayout>
+            <com.livesubtitle.app.UpdateCard android:id="@+id/update" style="@style/Card" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:focusableInTouchMode="true">
+    <include layout="@layout/title_bar" />
+    <ScrollView android:layout_width="match_parent" android:layout_height="match_parent">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"
+            android:paddingStart="16dp" android:paddingEnd="16dp" android:paddingBottom="24dp">
+            <FrameLayout android:layout_width="match_parent" android:layout_height="190dp" android:layout_marginTop="12dp" android:background="@drawable/preview">
+                <com.livesubtitle.app.HaloText android:id="@+id/preview" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_gravity="center" />
+            </FrameLayout>
+            <LinearLayout style="@style/Card">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+                    <TextView style="@style/Body" android:layout_width="0dp" android:layout_weight="1" android:text="লেখার সাইজ" />
+                    <TextView android:id="@+id/sizeValue" style="@style/Body" android:textColor="@color/lime" android:textStyle="bold" />
+                </LinearLayout>
+                <SeekBar android:id="@+id/size" style="@style/Slider" android:layout_marginTop="4dp" android:contentDescription="লেখার সাইজ" />
+            </LinearLayout>
+            <LinearLayout style="@style/Card">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+                    <TextView style="@style/Body" android:layout_width="0dp" android:layout_weight="1" android:text="শ্যাডো" />
+                    <TextView android:id="@+id/shadowValue" style="@style/Body" android:textColor="@color/lime" android:textStyle="bold" />
+                </LinearLayout>
+                <SeekBar android:id="@+id/shadow" style="@style/Slider" android:layout_marginTop="4dp" android:contentDescription="শ্যাডো" />
+            </LinearLayout>
+            <LinearLayout android:id="@+id/showOriginalRow" style="@style/Card" android:orientation="horizontal" android:gravity="center_vertical" android:background="@drawable/card_tap">
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                    <TextView style="@style/Body" android:text="মূল ভাষার কথাও দেখাও" />
+                    <TextView  style="@style/Hint" android:text="অনুবাদের উপরে ছোট এক লাইনে" />
+                </LinearLayout>
+                <Switch android:id="@+id/showOriginal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:contentDescription="মূল ভাষার কথাও দেখাও" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>
