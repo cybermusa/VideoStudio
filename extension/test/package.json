@@ -1,0 +1,6 @@
+{
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test --test-concurrency=2" },
+  "devDependencies": { "playwright": "1.63.0", "ws": "^8.18.0" }
+}

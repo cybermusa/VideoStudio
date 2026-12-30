@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="bn">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Live Subtitle</title>
+<link rel="icon" href="icons/48.png">
+<link rel="stylesheet" href="style.css">
+<style>
+  main { max-width: 640px; margin: 0 auto; padding: 32px 20px 130px; }
+  nav { position: fixed; left: 50%; bottom: 20px; display: flex; gap: 24px; padding: 10px 36px; border: 1.5px solid var(--line); border-radius: 38px; background: var(--panel); transform: translateX(-50%); }
+  nav a { display: flex; flex-direction: column; align-items: center; min-width: 76px; color: var(--gray); font-size: 13px; text-decoration: none; }
+  nav i { width: 56px; height: 32px; padding: 4px 16px; border-radius: 18px; }
+  nav a[aria-current] { color: var(--white); }
+  nav a[aria-current] i { background: var(--lime); color: #000; }
+
+  #preview { display: grid; place-content: center; height: 210px; margin-bottom: 14px; border-radius: 24px; background: linear-gradient(90deg, #4a6a85, #d8cdb8); text-align: center; font-weight: 600; line-height: 1.45; white-space: nowrap; overflow: hidden; }
+  #preview > div { position: relative; }
+  #preview .halo { position: absolute; inset: 0; color: #000; }
+  #preview .words { position: relative; color: var(--lime); }
+  #preview small { display: block; font-size: .7em; }
+  #preview .words small { color: var(--white); }
+  .stack { display: block; }
+  .stack div { display: flex; }
+
+  #key { flex: 1; min-width: 0; height: 40px; border: 0; background: none; outline: none; }
+  form .pill { width: 100%; margin-top: 12px; }
+  .below { margin: 12px 4px 0; }
+  .buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+
+  #list { display: grid; gap: 10px; margin-top: 18px; padding: 0; list-style: none; }
+  #list .card { display: block; width: 100%; padding: 16px 18px; text-align: left; overflow-wrap: anywhere; }
+  button.card:hover { border-color: var(--gray); }
+  #empty { padding: 120px 0; text-align: center; }
+</style>
+<main>
+  <section id="settingsPage" hidden>
+    <h1>সেটিংস</h1>
+    <h2>সাবটাইটেল</h2>
+    <div id="preview" aria-hidden="true"><div><div class="halo"></div><div class="words"></div></div></div>
+    <div class="card">
+      <div class="row"><span class="space">কয় লাইনে দেখাবে</span>
+        <div class="segment" role="radiogroup" aria-label="কয় লাইনে দেখাবে">
+          <label><input type="radio" name="lines" value="1"><span>1 লাইন</span></label>
+          <label><input type="radio" name="lines" value="2"><span>2 লাইন</span></label>
+        </div>
+      </div>
+      <label class="row stack"><div><span class="space">লেখার সাইজ</span><b class="lime" id="sizeValue"></b></div><input type="range" id="size" min="16" max="70"></label>
+      <label class="row stack"><div><span class="space">শ্যাডো</span><b class="lime" id="shadowValue"></b></div><input type="range" id="shadow" min="0" max="20"></label>
+      <label class="row"><span class="space">মূল ভাষাও দেখাও<br><span class="hint">অনুবাদের উপরে ছোট এক লাইনে</span></span><input type="checkbox" class="toggle" id="showOriginal"></label>
+    </div>
+    <p class="hint below">ভিডিওর উপরে: লেখা ধরে টেনে উপরে নিচে সরান, লেখার উপর মাউসের চাকা ঘুরিয়ে ছোট বড় করুন। কীবোর্ডে <b id="shortcut"></b> চাপলে চালু বা বন্ধ হয়।</p>
+
+    <h2>Gemini API key</h2>
+    <form id="keyForm">
+      <div class="card"><div class="row"><i data-icon="key"></i><input type="password" id="key" placeholder="এখানে key বসান" aria-label="Gemini API key" autocomplete="off" spellcheck="false">
+        <button type="button" class="round" id="showKey" title="key দেখাও বা লুকাও" aria-label="key দেখাও বা লুকাও"><i data-icon="eye"></i></button></div></div>
+      <button class="pill">সেভ করে যাচাই করুন</button>
+    </form>
+    <p id="keyStatus" class="below" role="status" hidden></p>
+    <p class="hint below">key শুধু এই ব্রাউজারে থাকে, আর শুধু Google-এর কাছে যায়। কারও সাথে শেয়ার করবেন না।</p>
+
+    <h2>এক্সটেনশন</h2>
+    <div class="card" style="padding: 16px 18px">
+      <b id="version"></b>
+      <p class="hint" id="updateText" role="status"></p>
+      <div class="buttons" id="update" hidden>
+        <a class="pill" id="download" style="text-decoration: none">নতুন ভার্সন ডাউনলোড</a>
+        <button class="pill outline" id="reload">ফাইল বদলেছি, চালু করুন</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="historyPage" hidden>
+    <div class="top">
+      <button class="round" id="back" aria-label="ফিরে যান" title="ফিরে যান"><i data-icon="back"></i></button>
+      <h1 class="space" id="historyTitle"></h1>
+      <button class="round" id="share" aria-label="ফাইলে সেভ করুন" title="ফাইলে সেভ করুন"><i data-icon="share"></i></button>
+      <button class="round" id="remove" aria-label="মুছুন" title="মুছুন"><i data-icon="delete"></i></button>
+    </div>
+    <ul id="list"></ul>
+    <p id="empty" class="hint">এখনো কিছু সেভ হয়নি।<br>সাবটাইটেল চালালে এখানে জমা হবে।</p>
+  </section>
+</main>
+<nav aria-label="পাতা">
+  <a href="#history"><i data-icon="history"></i>হিস্টোরি</a>
+  <a href="#settings"><i data-icon="settings"></i>সেটিংস</a>
+</nav>
+<script type="module" src="app.js"></script>
+</html>

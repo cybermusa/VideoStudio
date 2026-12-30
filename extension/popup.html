@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="bn">
+<meta charset="utf-8">
+<title>Live Subtitle</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  body { width: 350px; padding: 14px 18px 18px; }
+  h1 { font-size: 22px; }
+  .middle { padding: 26px 0; text-align: center; }
+  #power { width: 128px; height: 128px; border: 3px solid var(--lime); border-radius: 50%; background: var(--lime); color: #000; }
+  #power i { width: 54px; height: 54px; }
+  #power.on { background: var(--panel); color: var(--lime); }
+  #power:disabled { opacity: .5; }
+  #state { margin: 16px 0 2px; font-size: 21px; font-weight: 600; }
+  #hint { overflow-wrap: anywhere; }
+</style>
+<div class="top">
+  <h1 class="space">Live Subtitle</h1>
+  <button class="round" id="history" title="হিস্টোরি" aria-label="হিস্টোরি"><i data-icon="history"></i></button>
+  <button class="round" id="settings" title="সেটিংস" aria-label="সেটিংস"><i data-icon="settings"></i></button>
+</div>
+<div class="middle">
+  <button id="power" aria-describedby="hint"><i data-icon="power"></i></button>
+  <p id="state" role="status"></p>
+  <p id="hint" class="hint"></p>
+</div>
+<div class="card">
+  <label class="row"><i data-icon="language"></i><span class="space">ভিডিওর ভাষা</span><select id="source"></select></label>
+  <label class="row"><i data-icon="subtitle"></i><span class="space">সাবটাইটেল</span><select id="target"></select></label>
+</div>
+<script type="module" src="popup.js"></script>
+</html>

@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "Live Subtitle",
+  "description": "ব্রাউজারে চলা ভিডিওর কথা সাথে সাথে বাংলা বা ইংরেজি সাবটাইটেলে দেখায়।",
+  "version": "1.0",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAo1zNVUtOl4wwKtgTh6HveOOdJuVvGx3+GHZipICc9yzz2Dv4quYddGuhNIazltstOUj4x39ReXlnqFTGBh9mPiTWuz7zAgzuo6JPkXQ8lucSkeV9qDoTT696eP3TyonOgMk/qNnF9CEGMJxDx90nR/bHD3ELuUCiuTdyPds4+xM9N6VBwgxF9KvTzHv8w5x6CTXnK3+lGdI8c+a7s1kZHGtIp1vM3pWl2zU/pARwJD0AnOPEteeUCpyqpeTVKKUzczdNAsoghPK//MMdduOgW4e5WmOQY36vWgq6zVR3KD1ElptdtlqC2um8dDJ/8ZDhxlZaHfLwQgbB5NDVS7/IMwIDAQAB",
+  "minimum_chrome_version": "116",
+  "permissions": ["activeTab", "offscreen", "scripting", "storage", "tabCapture"],
+  "host_permissions": ["https://generativelanguage.googleapis.com/*"],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "action": { "default_popup": "popup.html", "default_title": "Live Subtitle" },
+  "options_ui": { "page": "app.html", "open_in_tab": true },
+  "commands": {
+    "toggle": { "suggested_key": { "default": "Alt+Shift+L" }, "description": "সাবটাইটেল চালু বা বন্ধ" }
+  },
+  "icons": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "web_accessible_resources": [{ "resources": ["fonts/hind_semibold.ttf"], "matches": ["<all_urls>"] }]
+}
