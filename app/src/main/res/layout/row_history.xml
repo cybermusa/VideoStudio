@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"
-    android:background="@drawable/panel" android:padding="14dp">
+    android:background="@drawable/panel" android:padding="18dp">
     <TextView android:id="@+id/time" style="@style/Hint" android:textColor="@color/lime" />
     <TextView android:id="@+id/main" style="@style/Body" android:layout_marginTop="3dp" android:textSize="17sp" />
     <TextView android:id="@+id/small" style="@style/Hint" android:layout_marginTop="3dp" />

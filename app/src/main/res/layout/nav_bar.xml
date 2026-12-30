@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:id="@+id/navHome" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+        android:gravity="center" android:orientation="vertical">
+        <ImageView android:layout_width="56dp" android:layout_height="32dp" android:padding="4dp" android:src="@drawable/ic_home" android:importantForAccessibility="no" />
+        <TextView style="@style/Hint" android:layout_marginTop="2dp" android:text="হোম" />
+    </LinearLayout>
+    <LinearLayout android:id="@+id/navHistory" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+        android:gravity="center" android:orientation="vertical">
+        <ImageView android:layout_width="56dp" android:layout_height="32dp" android:padding="4dp" android:src="@drawable/ic_history" android:importantForAccessibility="no" />
+        <TextView style="@style/Hint" android:layout_marginTop="2dp" android:text="হিস্টোরি" />
+    </LinearLayout>
+    <LinearLayout android:id="@+id/navSettings" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+        android:gravity="center" android:orientation="vertical">
+        <ImageView android:layout_width="56dp" android:layout_height="32dp" android:padding="4dp" android:src="@drawable/ic_settings" android:importantForAccessibility="no" />
+        <TextView style="@style/Hint" android:layout_marginTop="2dp" android:text="সেটিংস" />
+    </LinearLayout>
+</merge>

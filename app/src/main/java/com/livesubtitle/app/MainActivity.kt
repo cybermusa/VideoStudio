@@ -16,7 +16,7 @@ import android.widget.ImageButton
 import android.widget.TextView
 import android.widget.Toast
 
-/** Home: the two languages and one big button. Everything else is in settings. */
+/** Home: the two languages and one big button. Everything else is behind the bar below. */
 class MainActivity : Activity() {
     private lateinit var settings: Settings
     private var testMode = false
@@ -29,8 +29,6 @@ class MainActivity : Activity() {
         click(R.id.sourceRow) { choose("মুভির ভাষা", SOURCE_LANGUAGES, settings.source) { settings.source = it } }
         click(R.id.targetRow) { choose("যে ভাষায় দেখাবে", TARGET_LANGUAGES, settings.target) { settings.target = it } }
         click(R.id.start) { if (CaptureService.running) stopCapture() else begin(test = false) }
-        click(R.id.history) { startActivity(Intent(this, HistoryActivity::class.java)) }
-        click(R.id.settings) { startActivity(Intent(this, SettingsActivity::class.java)) }
         if (savedInstanceState == null) testIfAsked(intent)
     }
 

@@ -5,12 +5,11 @@ import android.content.Context
 import android.util.AttributeSet
 import android.view.View
 import android.widget.Button
-import android.widget.LinearLayout
 import android.widget.ProgressBar
 import android.widget.TextView
 
 /** Shows the state of [Updater] with its one button. On the home screen it appears only when there is news. */
-class UpdateCard(context: Context, attrs: AttributeSet?) : LinearLayout(context, attrs) {
+class UpdateCard(context: Context, attrs: AttributeSet?) : Card(context, attrs) {
     /** Also show the version when there is nothing to do (settings screen). */
     var always = false
         set(value) {

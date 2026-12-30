@@ -1,16 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">
-    <include layout="@layout/title_bar" />
+    android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:focusableInTouchMode="true">
+    <include layout="@layout/tab_title" />
     <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
-        <ListView android:id="@+id/list" android:layout_width="match_parent" android:layout_height="match_parent"
-            android:paddingStart="16dp" android:paddingEnd="16dp" android:clipToPadding="false" android:scrollbarStyle="outsideOverlay"
-            android:divider="@android:color/transparent" android:dividerHeight="8dp" android:listSelector="@android:color/transparent" />
+        <ListView android:id="@+id/list" android:layout_width="match_parent" android:layout_height="match_parent" android:paddingStart="20dp"
+            android:paddingEnd="20dp" android:paddingBottom="16dp" android:clipToPadding="false" android:scrollbarStyle="outsideOverlay"
+            android:divider="@android:color/transparent" android:dividerHeight="10dp" android:listSelector="@android:color/transparent" />
         <TextView android:id="@+id/empty" style="@style/Hint" android:layout_gravity="center" android:gravity="center"
             android:text="এখনো কিছু সেভ হয়নি।\nসাবটাইটেল চালালে এখানে জমা হবে।" android:textSize="15sp" />
     </FrameLayout>
-    <LinearLayout android:id="@+id/actions" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="16dp">
-        <Button android:id="@+id/share" style="@style/OutlineButton" android:layout_width="0dp" android:layout_weight="1" android:layout_marginEnd="12dp" android:text="শেয়ার" />
-        <Button android:id="@+id/delete" style="@style/OutlineButton" android:layout_width="0dp" android:layout_weight="1" android:textColor="@color/red" android:text="মুছুন" />
-    </LinearLayout>
+    <com.livesubtitle.app.NavBar android:layout_width="match_parent" android:layout_height="76dp" android:layout_marginStart="20dp"
+        android:layout_marginEnd="20dp" android:layout_marginTop="10dp" android:layout_marginBottom="16dp" />
 </LinearLayout>

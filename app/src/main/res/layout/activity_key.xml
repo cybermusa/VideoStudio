@@ -2,12 +2,12 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:focusableInTouchMode="true">
     <include layout="@layout/title_bar" />
-    <ScrollView android:layout_width="match_parent" android:layout_height="match_parent">
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:fillViewport="true">
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"
-            android:paddingStart="16dp" android:paddingEnd="16dp" android:paddingBottom="24dp">
-            <LinearLayout android:layout_width="match_parent" android:layout_height="56dp" android:layout_marginTop="12dp" android:background="@drawable/panel" android:gravity="center_vertical">
+            android:paddingStart="20dp" android:paddingEnd="20dp" android:paddingBottom="16dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="60dp" android:layout_marginTop="8dp" android:background="@drawable/panel" android:gravity="center_vertical">
                 <EditText android:id="@+id/key" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
-                    android:background="@null" android:paddingStart="16dp" android:paddingEnd="4dp" android:inputType="textPassword"
+                    android:background="@null" android:paddingStart="18dp" android:paddingEnd="4dp" android:inputType="textPassword"
                     android:importantForAutofill="no" android:hint="এখানে key বসান" android:textColor="@color/white" android:textColorHint="@color/gray"
                     android:textSize="16sp" android:imeOptions="actionDone" />
                 <ImageButton android:id="@+id/showKey" android:layout_width="52dp" android:layout_height="52dp" android:src="@drawable/ic_eye"
@@ -15,8 +15,8 @@
             </LinearLayout>
             <Button android:id="@+id/checkKey" style="@style/OutlineButton" android:layout_height="54dp" android:layout_marginTop="12dp"
                 android:background="@drawable/btn_lime" android:textColor="@color/black" android:textStyle="bold" android:text="সেভ করে যাচাই করুন" />
-            <TextView android:id="@+id/keyStatus" style="@style/Body" android:layout_marginTop="14dp" android:visibility="gone" />
-            <TextView style="@style/Hint" android:layout_marginTop="14dp" android:text="key শুধু এই ফোনে থাকে। কারও সাথে শেয়ার করবেন না।" />
+            <TextView android:id="@+id/keyStatus" style="@style/Body" android:layout_marginTop="14dp" android:layout_marginStart="4dp" android:visibility="gone" />
+            <TextView style="@style/Hint" android:layout_marginTop="14dp" android:layout_marginStart="4dp" android:text="key শুধু এই ফোনে থাকে। কারও সাথে শেয়ার করবেন না।" />
         </LinearLayout>
     </ScrollView>
 </LinearLayout>

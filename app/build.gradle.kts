@@ -16,8 +16,8 @@ android {
         applicationId = "com.livesubtitle.app"
         minSdk = 29 // AudioPlaybackCapture starts at Android 10
         targetSdk = 34
-        versionCode = 5
-        versionName = "1.4"
+        versionCode = 6
+        versionName = "1.5"
     }
     signingConfigs {
         if (signing != null) create("personal") {

@@ -45,6 +45,8 @@ class ScreensTest {
     @Test fun screens() {
         shot(open<MainActivity>().get().window.decorView, "main")
         shot(open<SettingsActivity>().get().window.decorView, "settings")
+        Settings(app).run { fast = true; showOriginal = true }
+        shot(open<SettingsActivity>().get().window.decorView, "settings_on")
         shot(open<StyleActivity>().get().window.decorView, "style")
         shot(open<KeyActivity>().get().window.decorView, "key")
     }
@@ -63,6 +65,30 @@ class ScreensTest {
         pick(R.id.targetRow, 1); assertEquals("en", s.target.code)
         a.findViewById<View>(R.id.start).performClick()
         assertEquals(KeyActivity::class.java.name, org.robolectric.Shadows.shadowOf(a).nextStartedActivity.component!!.className)
+    }
+
+    @Test fun barMovesBetweenMainScreens() {
+        fun next(a: android.app.Activity, id: Int): Intent? {
+            a.findViewById<View>(id).performClick()
+            return org.robolectric.Shadows.shadowOf(a).nextStartedActivity
+        }
+        val home = open<MainActivity>().get()
+        assertNull(next(home, R.id.navHome))
+        assertEquals(HistoryActivity::class.java.name, next(home, R.id.navHistory)!!.component!!.className)
+        assertFalse(home.isFinishing)
+        val history = open<HistoryActivity>().get()
+        assertEquals(SettingsActivity::class.java.name, next(history, R.id.navSettings)!!.component!!.className)
+        assertTrue(history.isFinishing)
+        val back = next(open<SettingsActivity>().get(), R.id.navHome)!!
+        assertEquals(MainActivity::class.java.name, back.component!!.className)
+        assertTrue(back.flags and Intent.FLAG_ACTIVITY_CLEAR_TOP != 0)
+    }
+
+    @Test @Config(sdk = [34], qualifiers = "w640dp-h320dp-land-xhdpi")
+    fun homeFitsLandscape() {
+        val a = open<MainActivity>().get()
+        shot(a.window.decorView, "land")
+        assertTrue(a.findViewById<View>(R.id.start).height > 0)
     }
 
     @Test fun styleAndKeyAreSaved() {
@@ -109,7 +135,7 @@ class ScreensTest {
         org.robolectric.shadows.ShadowAlertDialog.getLatestAlertDialog().getButton(android.content.DialogInterface.BUTTON_POSITIVE).performClick()
         org.robolectric.shadows.ShadowLooper.idleMainLooper()
         assertTrue(db.sessions().isEmpty())
-        assertEquals(View.GONE, a.findViewById<View>(R.id.actions).visibility)
+        assertEquals(View.GONE, a.findViewById<View>(R.id.delete).visibility)
     }
 
     @Test fun historyIsSavedShownAndDeleted() {

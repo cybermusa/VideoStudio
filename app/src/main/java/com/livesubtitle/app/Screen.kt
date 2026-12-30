@@ -15,7 +15,7 @@ abstract class Screen(private val layout: Int, private val title: String) : Acti
         settings = Settings(this)
         setContentView(layout)
         findViewById<TextView>(R.id.title).text = title
-        click(R.id.back) { finish() }
+        findViewById<View>(R.id.back)?.setOnClickListener { finish() } // the main screens have none
     }
 
     protected fun click(id: Int, action: () -> Unit) = findViewById<View>(id).setOnClickListener { action() }
