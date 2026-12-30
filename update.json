@@ -1,8 +1,8 @@
 {
-  "versionCode": 6,
-  "versionName": "1.5",
-  "notes": "নতুন ডিজাইন: নিচে ভাসমান বার, গোছানো সেটিংস আর নতুন সুইচ।",
-  "url": "https://raw.githubusercontent.com/cybermusa/VideoStudio/downloads/LiveSubtitle-1.5.apk",
-  "sha256": "cac7c38369e103144d7d96f70ccdd03805b491d5b2629eff7bad954a08c3bfc9",
-  "size": 5712921
+  "versionCode": 7,
+  "versionName": "1.6",
+  "notes": "সাবটাইটেল এখন YouTube-এর মতো মাপে, 1 বা 2 লাইন বেছে নেওয়া যায়, দুই আঙুলে লেখা ছোট বড় করা যায়।",
+  "url": "https://raw.githubusercontent.com/cybermusa/VideoStudio/downloads/LiveSubtitle-1.6.apk",
+  "sha256": "cf1fa155fbe85931f2d549e733f6c2a11dc1d77d245d92f0f4095acd66ef3622",
+  "size": 5715841
 }
