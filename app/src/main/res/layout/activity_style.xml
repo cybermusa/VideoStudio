@@ -10,6 +10,13 @@
                     android:layout_height="wrap_content" android:layout_gravity="center" />
             </FrameLayout>
             <com.livesubtitle.app.Card style="@style/Card">
+                <LinearLayout style="@style/Row">
+                    <TextView style="@style/Body" android:layout_width="0dp" android:layout_weight="1" android:textSize="17sp" android:text="কয় লাইনে দেখাবে" />
+                    <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:padding="3dp" android:background="@drawable/segment">
+                        <TextView android:id="@+id/oneLine" style="@style/Body" android:layout_width="68dp" android:layout_height="36dp" android:gravity="center" android:textSize="15sp" android:text="1 লাইন" />
+                        <TextView android:id="@+id/twoLines" style="@style/Body" android:layout_width="68dp" android:layout_height="36dp" android:gravity="center" android:textSize="15sp" android:text="2 লাইন" />
+                    </LinearLayout>
+                </LinearLayout>
                 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="18dp">
                     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content">
                         <TextView style="@style/Body" android:layout_width="0dp" android:layout_weight="1" android:textSize="17sp" android:text="লেখার সাইজ" />
@@ -34,6 +41,8 @@
                     <Switch android:id="@+id/showOriginal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:contentDescription="মূল ভাষাও দেখাও" />
                 </LinearLayout>
             </com.livesubtitle.app.Card>
+            <TextView style="@style/Hint" android:layout_marginTop="14dp" android:layout_marginStart="4dp"
+                android:text="ভিডিওর উপরে: দুই আঙুলে লেখা ছোট বড় করুন, এক আঙুলে উপরে নিচে সরান।" />
         </LinearLayout>
     </ScrollView>
 </LinearLayout>

@@ -65,6 +65,9 @@ class HaloText @JvmOverloads constructor(context: Context, attrs: AttributeSet? 
         return textPaint.measureText(text) / inner(viewWidth)
     }
 
+    /** How wide this view must be to leave [textWidth] for the text itself. */
+    fun widthFor(textWidth: Int) = textWidth + 2 * margin()
+
     private fun stroke() = density * shadow * 1.1f
     private fun blur() = density * (1f + shadow * 0.35f)
     /** Room around the text so that the glow is never cut into a straight edge. */

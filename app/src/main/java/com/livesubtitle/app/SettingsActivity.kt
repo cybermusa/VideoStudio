@@ -19,7 +19,7 @@ class SettingsActivity : Screen(R.layout.activity_settings, "সেটিংস"
 
     override fun onResume() {
         super.onResume()
-        findViewById<TextView>(R.id.styleValue).text = "সাইজ ${settings.textSize}"
+        findViewById<TextView>(R.id.styleValue).text = "${settings.lines} লাইন, সাইজ ${settings.textSize}"
         findViewById<TextView>(R.id.keyHint).text = if (settings.apiKey.isEmpty()) "বসানো হয়নি" else "বসানো আছে"
         Updater.check(this, byUser = false)
         Updater.resumed(this)

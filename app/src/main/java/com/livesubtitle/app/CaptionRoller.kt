@@ -1,7 +1,7 @@
 package com.livesubtitle.app
 
 /**
- * Turns streamed text into at most [MAX_LINES] steady subtitle lines, the way video apps do it:
+ * Turns streamed text into at most [maxLines] steady subtitle lines, the way video apps do it:
  * a line appears as a phrase, is never re-wrapped, and moves up when the next one needs room.
  * Text that arrives in a burst waits its turn, so nothing is skipped.
  * [fill] tells how much of the available width a text takes (1 = all of it).
@@ -12,6 +12,7 @@ class CaptionRoller(private val fill: (String) -> Float) {
 
     var lines: List<String> = emptyList()
         private set
+    var maxLines = 2
     val idle get() = queue.isEmpty() && tail.isEmpty()
 
     private val queue = ArrayDeque<Word>()
@@ -50,6 +51,11 @@ class CaptionRoller(private val fill: (String) -> Float) {
         glueNext = true
     }
 
+    /** Wraps what is on screen again, after the text size or [maxLines] changed. */
+    fun refit() {
+        lines = wrap(lines.joinToString(" "), fill).takeLast(maxLines)
+    }
+
     /** Returns true when [lines] changed. */
     fun tick(now: Long): Boolean {
         if (tail.isNotEmpty() && now - tailAt >= WORD_MS) push(now)
@@ -82,8 +88,12 @@ class CaptionRoller(private val fill: (String) -> Float) {
             if (now - changedAt < EXTEND_MS) return false
             lines = lines.dropLast(1) + line
         } else {
-            if (lines.size == MAX_LINES && now - rolledAt < dwell()) return false
-            lines = (lines + line).takeLast(MAX_LINES)
+            if (lines.size >= maxLines) {
+                if (now - rolledAt < dwell()) return false
+                // With a single line, the words added last disappear with it: leave time to read them too.
+                if (maxLines == 1 && now - changedAt < dwell() / 2) return false
+            }
+            lines = (lines + line).takeLast(maxLines)
             rolledAt = now
         }
         repeat(used) { queue.removeFirst() }
@@ -101,7 +111,6 @@ class CaptionRoller(private val fill: (String) -> Float) {
     }
 
     companion object {
-        const val MAX_LINES = 2
         private const val WORD_MS = 500L
         private const val PHRASE_MS = 450L
         private const val EXTEND_MS = 250L

@@ -48,6 +48,10 @@ class Settings(context: Context) {
     var textSize: Int
         get() = prefs.getInt("size", 20)
         set(v) = prefs.edit().putInt("size", v).apply()
+    /** How many subtitle lines are on screen at most: 1 or 2. */
+    var lines: Int
+        get() = prefs.getInt("lines", 2)
+        set(v) = prefs.edit().putInt("lines", v).apply()
     var showOriginal: Boolean
         get() = prefs.getBoolean("original", false)
         set(v) = prefs.edit().putBoolean("original", v).apply()
@@ -64,6 +68,8 @@ class Settings(context: Context) {
         set(v) = prefs.edit().putInt("overlay_y", v).apply()
 
     companion object {
+        const val MIN_SIZE = 14
+        const val MAX_SIZE = 34
         /** A change to any of these needs a new connection to Gemini. */
         val TRANSLATION_KEYS = setOf("key", "source", "target", "fast_opt_in")
     }

@@ -41,6 +41,36 @@ class CaptionsTest {
         for ((a, b) in screens.zipWithNext()) assertTrue("$a -> $b", b[0] == a.last() || b[0] == a[0] || b.last().startsWith(a.last()))
     }
 
+    @Test fun singleLineKeepsEveryWordLongEnough() {
+        r.maxLines = 1
+        val words = List(40) { "word$it" }
+        val seenAt = mutableMapOf<String, Long>()
+        val goneAt = mutableMapOf<String, Long>()
+        val left = ArrayDeque(words)
+        while (now < 60_000) {
+            if (now % 400 == 0L && left.isNotEmpty()) r.add(left.removeFirst() + " ", now) // normal speech
+            if (r.tick(now)) {
+                assertEquals(1, r.lines.size)
+                val shown = r.lines[0].split(" ")
+                for (w in shown) seenAt.putIfAbsent(w, now)
+                for (w in seenAt.keys - shown.toSet()) goneAt.putIfAbsent(w, now)
+            }
+            now += 50
+        }
+        assertEquals(words, seenAt.keys.toList())
+        assertTrue(goneAt.all { (w, t) -> t - seenAt[w]!! >= 600 })
+    }
+
+    @Test fun resizingWrapsWhatIsShown() {
+        var width = 30f
+        val r = CaptionRoller { it.length / width }
+        r.add("one two three four five six seven. ", 0)
+        r.tick(0); r.tick(5000)
+        width = 15f
+        r.refit()
+        assertTrue(r.lines.size <= 2 && r.lines.all { it.length <= 15 })
+    }
+
     @Test fun piecesOfAWordAreJoined() {
         val screens = play(0L to "হ্যা", 100L to "লো বন্ধু", 200L to "।", until = 3000)
         assertEquals(listOf("হ্যালো বন্ধু।"), screens.last())

@@ -91,11 +91,79 @@ class ScreensTest {
         assertTrue(a.findViewById<View>(R.id.start).height > 0)
     }
 
+    /** As a finger does it; setting progress from code does not count as the user's choice. */
+    private fun android.widget.SeekBar.slide(to: Int) =
+        org.robolectric.Shadows.shadowOf(this).onSeekBarChangeListener.onProgressChanged(this, to, true)
+
+    @Test fun lineCountIsChosen() {
+        val a = open<StyleActivity>().get()
+        assertTrue(a.findViewById<View>(R.id.twoLines).isSelected)
+        a.findViewById<View>(R.id.oneLine).performClick()
+        assertEquals(1, Settings(app).lines)
+        assertTrue(a.findViewById<View>(R.id.oneLine).isSelected)
+        shot(a.window.decorView, "style_one")
+    }
+
+    private fun touch(o: Overlay, action: Int, vararg xy: Pair<Float, Float>) {
+        val ids = Array(xy.size) { i -> android.view.MotionEvent.PointerProperties().apply { id = i } }
+        val at = Array(xy.size) { i -> android.view.MotionEvent.PointerCoords().apply { x = xy[i].first; y = xy[i].second } }
+        o.view.dispatchTouchEvent(android.view.MotionEvent.obtain(0, 0, action, xy.size, ids, at, 0, 0, 1f, 1f, 0, 0, 0, 0))
+    }
+
+    @Test fun twoFingersResizeAndOneMoves() {
+        ShadowSettings.setCanDrawOverlays(true)
+        val s = Settings(app)
+        val o = Overlay(app, s)
+        o.replace("একদম প্রথম কথা যেটা আর দেখানোর দরকার নেই। তুমি কোথায় যাচ্ছ? আমি তো তোমার জন্যই অপেক্ষা করছিলাম।", "")
+        val second = android.view.MotionEvent.ACTION_POINTER_DOWN or (1 shl android.view.MotionEvent.ACTION_POINTER_INDEX_SHIFT)
+        touch(o, android.view.MotionEvent.ACTION_DOWN, 100f to 50f)
+        touch(o, second, 100f to 50f, 300f to 50f)
+        touch(o, android.view.MotionEvent.ACTION_MOVE, 100f to 50f, 400f to 50f)
+        assertEquals(30, s.textSize)
+        touch(o, android.view.MotionEvent.ACTION_MOVE, 100f to 50f, 900f to 50f)
+        assertEquals(Settings.MAX_SIZE, s.textSize)
+        touch(o, android.view.MotionEvent.ACTION_MOVE, 100f to 50f, 110f to 50f)
+        assertEquals(Settings.MIN_SIZE, s.textSize)
+        touch(o, android.view.MotionEvent.ACTION_UP, 100f to 50f)
+        assertEquals("resizing does not move it", -1, s.overlayY)
+
+        val y = (o.view.layoutParams as android.view.WindowManager.LayoutParams).y
+        touch(o, android.view.MotionEvent.ACTION_DOWN, 100f to 500f)
+        touch(o, android.view.MotionEvent.ACTION_MOVE, 100f to 400f)
+        touch(o, android.view.MotionEvent.ACTION_UP, 100f to 400f)
+        assertEquals(y + 100, s.overlayY)
+        o.remove()
+    }
+
+    @Test fun textKeepsToThreeQuartersOfTheScreen() {
+        ShadowSettings.setCanDrawOverlays(true)
+        val s = Settings(app)
+        for (shadow in listOf(0, 5, 20)) for (lines in 1..2) {
+            s.shadow = shadow
+            s.lines = lines
+            val o = Overlay(app, s)
+            o.replace("this app well and learning about Allah's book, and understanding it brings a kind of peace and healing", "")
+            val w = o.view.layoutParams.width
+            o.view.measure(View.MeasureSpec.makeMeasureSpec(w, View.MeasureSpec.EXACTLY), 0)
+            o.view.layout(0, 0, w, o.view.measuredHeight)
+            val b = Bitmap.createBitmap(800, o.view.height, Bitmap.Config.ARGB_8888) // the screen is 800 wide
+            val c = Canvas(b)
+            c.drawColor(Color.WHITE)
+            c.translate((800 - w) / 2f, 0f)
+            o.view.draw(c)
+            // Lime pixels only: the soft glow may reach a little further.
+            val lime = (0 until 800).filter { x -> (0 until b.height).any { y -> b.getPixel(x, y).let { Color.blue(it) < 60 && Color.green(it) > 200 } } }
+            assertTrue("$shadow $lines: ${lime.first()}..${lime.last()}", lime.first() >= 100 && lime.last() <= 700)
+            if (shadow == 5) File("build/shots").run { mkdirs(); File(this, "sub$lines.png") }.outputStream().use { b.compress(Bitmap.CompressFormat.PNG, 100, it) }
+            o.remove()
+        }
+    }
+
     @Test fun styleAndKeyAreSaved() {
         val s = Settings(app)
         val style = open<StyleActivity>().get()
-        style.findViewById<android.widget.SeekBar>(R.id.size).progress = 10; assertEquals(24, s.textSize)
-        style.findViewById<android.widget.SeekBar>(R.id.shadow).progress = 0; assertEquals(0, s.shadow)
+        style.findViewById<android.widget.SeekBar>(R.id.size).slide(10); assertEquals(24, s.textSize)
+        style.findViewById<android.widget.SeekBar>(R.id.shadow).slide(0); assertEquals(0, s.shadow)
         style.findViewById<View>(R.id.showOriginalRow).performClick(); assertTrue(s.showOriginal)
         val c = open<KeyActivity>()
         val key = c.get().findViewById<android.widget.EditText>(R.id.key)
